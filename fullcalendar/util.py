@@ -14,7 +14,7 @@ def convert_field_names(event_list):
     attribute names used by FullCalendar 
     """
     for event in event_list:
-        for key in event.keys():
+        for key in list(event.keys()):
             event[snake_to_camel_case(key)] = event.pop(key)
     return event_list
 

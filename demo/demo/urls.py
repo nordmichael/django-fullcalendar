@@ -1,11 +1,9 @@
-from django.conf.urls import patterns, include, url
-
+from django.urls import path
 from django.contrib import admin
-admin.autodiscover()
+from demo import views
 
-urlpatterns = patterns('',
-    # Examples:
-    url(r'^$', 'demo.views.index', name='index'),
-    url(r'^all_events/', 'demo.views.all_events', name='all_events'),
-    url(r'^admin/', include(admin.site.urls)),
-)
+urlpatterns = [
+    path('', views.index, name='index'),
+    path('all_events/', views.all_events, name='all_events'),
+    path('admin/', admin.site.urls),
+]
